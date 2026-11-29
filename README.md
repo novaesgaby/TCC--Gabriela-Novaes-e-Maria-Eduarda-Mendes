@@ -6,7 +6,7 @@
 
 Este repositório contém a modelagem computacional desenvolvida para o **Trabalho de Conclusão de Curso (TCC)** no curso de **Engenharia de Produção** da **Universidade Federal de Minas Gerais (UFMG)**.
 
-O projeto tem como foco o planejamento e a otimização da cadeia de suprimentos da **Petrobras Biocombustível (PBio)**, integrando decisões de **S&OP (Sales and Operations Planning)** e **S&OE (Sales and Operations Execution)** para reduzir custos operacionais, avaliar o mix de matérias-primas e suportar a tomada de decisão em cenários de incerteza.
+O projeto tem como foco o planejamento e a otimização da cadeia de suprimentos da **Petrobras Biocombustível (PBio)**, integrando decisões de **S&OP (Sales and Operations Planning)** para reduzir custos operacionais, avaliar o mix de matérias-primas e suportar a tomada de decisão em cenários de incerteza.
 
 ## 👥 Autoria e Orientação
 
