@@ -1,7 +1,8 @@
 """
 Bloco 4: Calcula o WS (Wait-and-See)
 ------------------------------------
-Resolve o modelo determinístico para cada um dos três arquivos de cenário de cada instância e pondera os lucros ótimos pelas probabilidades: 
+Resolve o modelo determinístico (pbio7d.mod) para cada um dos três arquivos de cenário de cada instância
+(det_ws_i_s1.dat, det_ws_i_s2.dat e det_ws_i_s3.dat) e pondera os lucros ótimos pelas probabilidades:
 WS = 0,2·WS_S1 + 0,5·WS_S2 + 0,3·WS_S3. Aqui cada cenário é resolvido com informação perfeita, ou seja, as decisões de 1º estágio podem ser diferentes em cada um.
 """
 import re
@@ -127,13 +128,13 @@ s.t. Limite_Carregamento_Expedicao{t in T}:
     (sum{m in M} (alfa[m] * (1 - beta_proc) * w[m,t]) + sum{r in R} ogr_x[r,t] + v[t]) <= Cap_Carregamento[t];
 """
 
-with open("pbio_deterministico_v7.mod", "w", encoding="utf-8") as f:
+with open("pbio7d.mod", "w", encoding="utf-8") as f:
     f.write(codigo_mod_deterministico_v7)
 
 probs = (0.2, 0.5, 0.3)
 
 def gerar_dats_deterministicos(i):
-    with open(f"instancia_v7_{i}.dat", "r", encoding="utf-8") as f:
+    with open(f"pbio7e{i}.dat", "r", encoding="utf-8") as f:
         texto = f.read()
 
     d_matches = re.findall(r'\[(\d+),\s*\*\]\s*:=\s*S1\s+([\d.]+)\s+S2\s+([\d.]+)\s+S3\s+([\d.]+)', texto)
@@ -170,7 +171,7 @@ def gerar_dats_deterministicos(i):
     D_ev = {t: round(sum(probs[k] * D_dict[t][k] for k in range(3)), 4) for t in range(1, 25)}
     v_ev = {t: round(sum(probs[k] * v_dict[t][k] for k in range(3)), 4) for t in range(1, 25)}
     gama_ev = {key: round(sum(probs[k] * vals[k] for k in range(3)), 4) for key, vals in gama_dict.items()}
-    salvar(f"det_ev_{i}.dat", D_ev, v_ev, gama_ev)
+    salvar(f"pbio7d{i}.dat", D_ev, v_ev, gama_ev)
 
     for idx_s in range(3):
         D_s = {t: D_dict[t][idx_s] for t in range(1, 25)}
@@ -209,9 +210,9 @@ print("-" * 40)
 for i in range(1, 21):
     porte = "Pequeno" if i <= 6 else ("Médio" if i <= 14 else "Grande")
 
-    ws_s1 = resolver_glpsol("pbio_deterministico_v7.mod", f"det_ws_{i}_s1.dat", f"out_ws_{i}_s1.txt")
-    ws_s2 = resolver_glpsol("pbio_deterministico_v7.mod", f"det_ws_{i}_s2.dat", f"out_ws_{i}_s2.txt")
-    ws_s3 = resolver_glpsol("pbio_deterministico_v7.mod", f"det_ws_{i}_s3.dat", f"out_ws_{i}_s3.txt")
+    ws_s1 = resolver_glpsol("pbio7d.mod", f"det_ws_{i}_s1.dat", f"out_ws_{i}_s1.txt")
+    ws_s2 = resolver_glpsol("pbio7d.mod", f"det_ws_{i}_s2.dat", f"out_ws_{i}_s2.txt")
+    ws_s3 = resolver_glpsol("pbio7d.mod", f"det_ws_{i}_s3.dat", f"out_ws_{i}_s3.txt")
 
     ws_val = probs[0] * ws_s1 + probs[1] * ws_s2 + probs[2] * ws_s3
     ws_dict[i] = ws_val
