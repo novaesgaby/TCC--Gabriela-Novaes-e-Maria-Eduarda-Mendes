@@ -1,4 +1,4 @@
-Códigos
+<h1 align="center" style="font-weight: bold;">Códigos💻</h1>
 
 Códigos em Python que geram as instâncias, resolvem os modelos com o GLPK e calculam os indicadores do TCC. Devem ser executados na ordem, porque os últimos usam arquivos criados pelos primeiros.
 
