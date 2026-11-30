@@ -1,7 +1,7 @@
 <h1 align="center" style="font-weight: bold;">TCC PBio 💻</h1>
 
 <p align="center">
-  <b>UMA ABORDAGEM POR PROGRAMAÇÃO ESTOCÁSTICA PARA O (S&OP) DA CADEIA PRODUTIVA DE BIOCOMBUSTÍVEIS</b>
+  <b>UMA ABORDAGEM POR PROGRAMAÇÃO ESTOCÁSTICA PARA O S&OP DA CADEIA PRODUTIVA DE BIOCOMBUSTÍVEIS</b>
 </p>
 
 Este repositório contém a modelagem computacional desenvolvida para o **Trabalho de Conclusão de Curso (TCC)** no curso de **Engenharia de Produção** da **Universidade Federal de Minas Gerais (UFMG)**.
@@ -17,7 +17,7 @@ O projeto tem como foco o planejamento tático da cadeia de suprimentos de biodi
 
 ## 🎯 Objetivo do Projeto
 
-Desenvolver um modelo de **programação linear inteira mitsa (PLIM) estocástica de dois estágios** que maximize o lucro esperado da cadeia de suprimentos de biodiesel da PBio, e avaliar o ganho de considerar a incerteza nas decisões de planejamento.
+Desenvolver um modelo de **programação linear inteira mista (PLIM) estocástica de dois estágios** que maximize o lucro esperado da cadeia de suprimentos de biodiesel da PBio, e avaliar o ganho de considerar a incerteza nas decisões de planejamento.
 
 ## 🧮 O Modelo
 
@@ -25,8 +25,8 @@ Desenvolver um modelo de **programação linear inteira mitsa (PLIM) estocástic
 * **Zonas produtoras (P):** polo Norte de Minas e polo Semiárido.
 * **Fontes de OGR (R):** rede de catadores de Montes Claros e rede urbana.
 * **Matérias-primas (M):** soja, algodão, macaúba, girassol e nabo forrageiro.
-* **Cenários:** S1, S2 e S3, com probabilidades 0,2, 0,5 e 0,3. A demanda, o custo do óleo externo e o parâmetro γ variam entre os cenários.
-* **Objetivo:** maximizar o lucro esperado, considerando as receitas de biodiesel e dos coprodutos (farelo, glicerina).
+* **Cenários:** S1, S2 e S3, com probabilidades 0,2, 0,5 e 0,3. A demanda, o custo do óleo externo e a produtividade agrícola (γ) variam entre os cenários.
+* **Objetivo:** maximizar o lucro esperado, considerando as receitas de biodiesel, dos coprodutos (farelo e glicerina) e dos créditos de carbono (CBIOs).
 
 **Decisões de 1º estágio** (tomadas antes de conhecer o cenário):
 
@@ -53,14 +53,41 @@ Foram geradas **20 instâncias**, em três portes (pequeno, médio e grande), pa
 
 ## ▶️ Como Executar
 
-**Requisitos:** Python 3 e GLPK, com o comando `glpsol` disponível no terminal.
-
-Na pasta **codigos**, execute os códigos na ordem:
+**Requisitos:** Python 3, GLPK (com o comando `glpsol` disponível no terminal) e as bibliotecas `pandas`, `numpy` e `matplotlib`:
 
 ```bash
-python codigos/1_gera_resolve_estocastico.py
-python codigos/2_gera_deterministico.py
-python codigos/3_gera_dados_ev_ws.py
-python codigos/4_calcula_ws.py
-python codigos/5_calcula_eev_vss_veip.py
+pip install pandas numpy matplotlib
+```
+
+Na pasta **códigos**, execute os códigos na ordem:
+
+```bash
+python Projeto/codigos/1_gera_resolve_estocastico.py
+python Projeto/codigos/2_gera_deterministico.py
+python Projeto/codigos/3_gera_dados_ev_ws.py
+python Projeto/codigos/4_calcula_ws.py
+python Projeto/codigos/5_calcula_eev_vss_veip.py
+python Projeto/codigos/6_gera_graficos.py
+```
+
+## 📁 Estrutura do Repositório
+
+```text
+📁 TCC--Gabriela-Novaes-e-Maria-Eduarda-Mendes
+├── 📄 README.md
+└── 📁 Projeto
+    ├── 📁 Modelo Estocástico
+    │   ├── pbio7e.mod                      # Modelo estocástico de dois estágios (RP e EEV)
+    │   └── pbio7e1.dat … pbio7e20.dat      # 20 instâncias com os cenários S1, S2 e S3
+    ├── 📁 Modelo Determinístico
+    │   ├── pbio7d.mod                      # Modelo determinístico (EV e WS)
+    │   └── pbio7d1.dat … pbio7d20.dat      # Dados do EV (média ponderada dos cenários)
+    └── 📁 codigos
+        ├── 📄 README.md                    # Descrição de cada código
+        ├── 1_gera_resolve_estocastico.py
+        ├── 2_gera_deterministico.py
+        ├── 3_gera_dados_ev_ws.py
+        ├── 4_calcula_ws.py
+        ├── 5_calcula_eev_vss_veip.py
+        └── 6_gera_graficos.py
 ```
