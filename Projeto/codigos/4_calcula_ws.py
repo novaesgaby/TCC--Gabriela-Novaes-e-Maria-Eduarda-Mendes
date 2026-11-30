@@ -8,7 +8,7 @@ WS = 0,2·WS_S1 + 0,5·WS_S2 + 0,3·WS_S3. Aqui cada cenário é resolvido com i
 import re
 import subprocess
 
-# 1. Recria o arquivo do modelo determinístico com o nome correto pbio_deterministico_v7.mod
+# 1. Recria o arquivo do modelo determinístico (pbio7d.mod)
 codigo_mod_deterministico_v7 = """
 set T := 1..24;
 set P;
