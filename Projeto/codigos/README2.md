@@ -4,6 +4,10 @@ Códigos em Python que geram as instâncias, resolvem os modelos com o GLPK e ca
 
 ## 📝 Geração das Instâncias
 
+A partir de estudos e pesquisas sobre métodos de geração de instâncias, foi desenvolvido um script integrado em **Python** capaz gerar dinamicamente arquivos de dados e acionar o **GLPK** de forma automatizada, foram gerados 20 instâncias para cada modelo.
+
+---
+
 Os códigos geram automaticamente os arquivos de dados (`.dat`) e acionam o GLPK para resolver cada um. Foram geradas **20 instâncias** para cada modelo, em três portes, para testar a capacidade computacional do modelo. O fator de escala multiplica as demandas e as capacidades da rede.
 
 | Porte | Instâncias | Fator de escala |
