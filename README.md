@@ -17,7 +17,7 @@ O projeto tem como foco o planejamento tático da cadeia de suprimentos de biodi
 
 ## 🎯 Objetivo do Projeto
 
-Desenvolver um modelo de **programação estocástica de dois estágios** (programação linear inteira mista) que maximize o lucro esperado da cadeia de suprimentos de biodiesel da PBio, e avaliar o ganho de considerar a incerteza nas decisões de planejamento.
+Desenvolver um modelo de **programação linear inteira mitsa (PLIM) estocástica de dois estágios** que maximize o lucro esperado da cadeia de suprimentos de biodiesel da PBio, e avaliar o ganho de considerar a incerteza nas decisões de planejamento.
 
 ## 🧮 O Modelo
 
