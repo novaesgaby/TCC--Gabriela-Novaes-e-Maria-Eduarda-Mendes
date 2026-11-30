@@ -18,7 +18,7 @@ Os códigos geram automaticamente os arquivos de dados (`.dat`) e acionam o GLPK
 
 Os valores que variam entre as instâncias são gerados com a biblioteca `random`. A semente é fixada com `random.seed(42)`, de modo que a mesma execução gera sempre as mesmas instâncias.
 
-## ⚙️ O Que Cada Código Faz
+## ⚙️ O que cada código faz
 
 ### 1. `1_gera_resolve_estocastico.py`
 
