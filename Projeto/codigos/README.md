@@ -9,7 +9,7 @@ Os códigos geram automaticamente os arquivos de dados (`.dat`) e acionam o GLPK
 | Porte | Instâncias | Fator de escala |
 |---|---|---|
 | Pequeno | 1 a 6 | 0,6 |
-| Médio | 7 a 14 | 1,0 (configuração de referência) |
+| Médio | 7 a 14 | 1,0 (referência) |
 | Grande | 15 a 20 | 1,4 |
 
 Os valores que variam entre as instâncias são gerados com a biblioteca `random`. A semente é fixada com `random.seed(42)`, de modo que a mesma execução gera sempre as mesmas instâncias.
