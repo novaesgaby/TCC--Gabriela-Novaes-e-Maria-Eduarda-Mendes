@@ -38,7 +38,7 @@ Desenvolver um modelo de **programação estocástica de dois estágios** (progr
 
 **Decisões de 2º estágio** (definidas para cada cenário ω): fluxos de matéria-prima e de OGR, compra de óleo externo, produção, vendas e estoque.
 
-## 📊 Indicadores Calculados
+## 📊 Indicadores 
 
 | Indicador | Como é obtido |
 |---|---|
