@@ -55,7 +55,7 @@ Foram geradas **20 instâncias**, em três portes (pequeno, médio e grande), pa
 
 **Requisitos:** Python 3 e GLPK, com o comando `glpsol` disponível no terminal.
 
-Na pasta do repositório, execute os códigos na ordem:
+Na pasta **codigos**, execute os códigos na ordem:
 
 ```bash
 python codigos/1_gera_resolve_estocastico.py
