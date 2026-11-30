@@ -1,8 +1,8 @@
 """
 Bloco 1: Gera 20 instâncias do modelo estocástico
 ------------------------------------------------------------------------
-Escreve o modelo estocástico (pbio_estocastico_v7.mod) e, para cada instância de 1 a 20, 
-cria um arquivo de dados (instancia_v7_i.dat) com três cenários (S1, S2 e S3; probabilidades 0,2 / 0,5 / 0,3). 
+Escreve o modelo estocástico (pbio7e.mod) e, para cada instância de 1 a 20, 
+cria um arquivo de dados (pbio7e1.dat ... pbio7e20.dat) com três cenários (S1, S2 e S3; probabilidades 0,2 / 0,5 / 0,3). 
 Em seguida, resolve cada instância com o GLPK e mostra o lucro esperado ótimo, que é o RP.
 """
 import os
@@ -177,10 +177,10 @@ s.t. Limite_Carregamento_Expedicao{t in T, s in S}:
     (sum{m in M} (alfa[m] * (1 - beta_proc) * w[m,t,s]) + sum{r in R} ogr_x[r,t,s] + v[t,s]) <= Cap_Carregamento[t];
 """
 
-with open("pbio_estocastico_v7.mod", "w", encoding="utf-8") as f:
+with open("pbio7e.mod", "w", encoding="utf-8") as f:
     f.write(codigo_mod_v7_estocastico)
 
-print("-> Arquivo pbio_estocastico_v7.mod criado com sucesso.")
+print("-> Arquivo pbio7e.mod criado com sucesso.")
 
 # 3. Gerador das 20 instâncias considerando portes (Pequeno, Médio, Grande) e variação estocástica única
 random.seed(42)
@@ -386,7 +386,7 @@ param CompraMax := {" ".join([f"{t} {int(val*fator)}" for t, val in {1:1200, 2:1
 end;
 """
 
-    dat_file = f"instancia_v7_{i}.dat"
+    dat_file = f"pbio7e{i}.dat"
     out_file = f"resultado_v7_{i}.txt"
 
     with open(dat_file, "w", encoding="utf-8") as f:
@@ -394,7 +394,7 @@ end;
 
     try:
         # Executa o GLPK usando estritamente o modelo .mod e o .dat gerados
-        subprocess.run(["glpsol", "-m", "pbio_estocastico_v7.mod", "-d", dat_file, "-o", out_file],
+        subprocess.run(["glpsol", "-m", "pbio7e.mod", "-d", dat_file, "-o", out_file],
                         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         lucro_str = "N/D"
