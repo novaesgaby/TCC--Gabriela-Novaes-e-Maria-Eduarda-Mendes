@@ -55,10 +55,6 @@ Foram geradas **20 instâncias**, em três portes (pequeno, médio e grande), pa
 
 **Requisitos:** Python 3 e GLPK, com o comando `glpsol` disponível no terminal.
 
-* **Windows:** [WinGLPK](https://sourceforge.net/projects/winglpk/) (adicione a pasta do `glpsol.exe` ao PATH)
-* **Linux:** `sudo apt install glpk-utils`
-* **macOS:** `brew install glpk`
-
 Na pasta do repositório, execute os códigos na ordem:
 
 ```bash
