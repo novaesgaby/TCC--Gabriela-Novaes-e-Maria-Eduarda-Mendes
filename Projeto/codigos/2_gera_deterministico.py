@@ -1,7 +1,7 @@
 """
 Bloco 2: gera 20 instâncias do modelo determinístico
 ----------------------------------------------------
-Escreve o modelo determinístico (pbio_deterministico.mod), com um único cenário, e cria um arquivo de dados por instância (instancia_det_i.dat). 
+Escreve o modelo determinístico (pbio7d.mod), com um único cenário, e cria um arquivo de dados por instância (instancia_det_1.dat ... instancia_det_20.dat). 
 A demanda e o custo do óleo externo seguem o cenário central (S2) do estocástico. Em seguida, resolve cada instância com o GLPK e mostra o lucro total ótimo.
 """
 import os
@@ -138,10 +138,10 @@ s.t. Limite_Carregamento_Expedicao{t in T}:
     (sum{m in M} (alfa[m] * (1 - beta_proc) * w[m,t]) + sum{r in R} ogr_x[r,t] + v[t]) <= Cap_Carregamento[t];
 """
 
-with open("pbio_deterministico.mod", "w", encoding="utf-8") as f:
+with open("pbio7d.mod", "w", encoding="utf-8") as f:
     f.write(codigo_mod_deterministico)
 
-print("-> Arquivo pbio_deterministico.mod criado com sucesso.")
+print("-> Arquivo pbio7d.mod criado com sucesso.")
 
 # 3. Gerador das 20 Instâncias Determinísticas estruturadas por porte
 random.seed(42)
@@ -195,7 +195,7 @@ for i in range(1, 21):
         for cult in culturas:
             for t in range(1, 25):
                 pico = 1.3 if (4 <= t <= 6) or (16 <= t <= 18) else 1.0
-                # Utiliza o valor S2 do modelo estocástico como base determinística
+                # Produtividade sorteada numa faixa próxima à do cenário S2 do modelo estocástico               
                 val_gama = round(random.uniform(1.4, 2.0) * pico * fator_polo * f_estocastico, 2)
                 gama_lines.append(f"    [{polo}, {cult}, {t}] := {val_gama}")
 
@@ -341,7 +341,7 @@ end;
         f.write(conteudo_dat)
 
     try:
-        subprocess.run(["glpsol", "-m", "pbio_deterministico.mod", "-d", dat_file, "-o", out_file],
+        subprocess.run(["glpsol", "-m", "pbio7d.mod", "-d", dat_file, "-o", out_file],
                         check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         lucro_str = "N/D"
