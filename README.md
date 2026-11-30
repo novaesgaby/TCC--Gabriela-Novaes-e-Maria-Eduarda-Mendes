@@ -1,35 +1,76 @@
 <h1 align="center" style="font-weight: bold;">TCC PBio 💻</h1>
 
 <p align="center">
-  <b>Simulação e Otimização da Cadeia de Suprimentos de Biocombustíveis (PBio).</b>
+  <b>UMA ABORDAGEM POR PROGRAMAÇÃO ESTOCÁSTICA PARA O (S&OP) DA CADEIA PRODUTIVA DE BIOCOMBUSTÍVEIS</b>
 </p>
 
 Este repositório contém a modelagem computacional desenvolvida para o **Trabalho de Conclusão de Curso (TCC)** no curso de **Engenharia de Produção** da **Universidade Federal de Minas Gerais (UFMG)**.
 
-O projeto tem como foco o planejamento e a otimização da cadeia de suprimentos da **Petrobras Biocombustível (PBio)**, integrando decisões de **S&OP (Sales and Operations Planning)** para reduzir custos operacionais, avaliar o mix de matérias-primas e suportar a tomada de decisão em cenários de incerteza.
+O projeto tem como foco o planejamento tático da cadeia de suprimentos de biodiesel da **Petrobras Biocombustível (PBio)** em Minas Gerais, no contexto do **S&OP (Sales and Operations Planning)**. O modelo apoia decisões sobre o mix de matérias-primas, a abertura de polos de produção agrícola e a contratação de redes de coleta de óleos e gorduras residuais (OGR) quando a demanda e os custos são incertos.
 
 ## 👥 Autoria e Orientação
 
 * **Autoras:** Gabriela dos Santos Novaes Rocha e Maria Eduarda Mendes Sabino Alves
 * **Orientador:** Prof. João Flávio de Freitas Almeida
-* **Coorientador:** Prof. Braulio Frances Barcelos
+* **Coorientador:** Prof. Bráulio Frances Barcelos
 * **Instituição:** Universidade Federal de Minas Gerais (UFMG) | Departamento de Engenharia de Produção (DEP)
 
 ## 🎯 Objetivo do Projeto
 
-O objetivo principal é representar o comportamento determinístico e estocástico da cadeia de Suprimentos de Biocombustível em Minas Gerais.
+Desenvolver um modelo de **programação estocástica de dois estágios** (programação linear inteira mista) que maximize o lucro esperado da cadeia de suprimentos de biodiesel da PBio, e avaliar o ganho de considerar a incerteza nas decisões de planejamento.
 
+## 🧮 O Modelo
 
-A modelagem foi construída de forma **incremental (6 versões)** para testar desde a formulação matemática básica até a complexidade real.
+* **Horizonte:** 24 períodos mensais.
+* **Zonas produtoras (P):** polo Norte de Minas e polo Semiárido.
+* **Fontes de OGR (R):** rede de catadores de Montes Claros e rede urbana.
+* **Matérias-primas (M):** soja, algodão, macaúba, girassol e nabo forrageiro.
+* **Cenários:** S1, S2 e S3, com probabilidades 0,2, 0,5 e 0,3. A demanda, o custo do óleo externo e o parâmetro γ variam entre os cenários.
+* **Objetivo:** maximizar o lucro esperado, considerando as receitas de biodiesel e dos coprodutos (farelo, glicerina e CBIOs).
 
-* **Evolução do Modelo (`.mod`  e `.dat`):** Transição de uma Programação Linear Mista (MILP) para um modelo estocástico incorporando restrições de multi-matéria-prima (soja, macaúba, girassol, OGR, etc.), incorporando perdas físicas (transporte, armazenagem, esmagamento), receitas de coprodutos (farelo, glicerina, CBIOs) e variáveis binárias de infraestrutura.
-* **Instâncias e Simulação em Python:** As instâncias criadas em Python teve como objetivo testar os cenários.
+**Decisões de 1º estágio** (tomadas antes de conhecer o cenário):
 
-## 📁 Estrutura do Repositório
+| Variável | Significado |
+|---|---|
+| Z<sub>p,m,t</sub> | Área cultivada com a matéria-prima *m* na zona *p* no período *t* (ha) |
+| y<sup>polo</sup><sub>p,t</sub> | 1 se o polo da zona *p* está aberto no período *t*; 0, caso contrário |
+| y<sup>OGR</sup><sub>r,t</sub> | 1 se a rede de OGR *r* está contratada no período *t*; 0, caso contrário |
 
-```text
-📁 Projeto
-├── 📁 Dados              # Arquivos de dados de entrada (.dat)
-├── 📁 Instâncias         # Instâncias e cenários para simulação em Python (.py)
-├── 📁 Modelo             # Arquivos de modelagem matemática (.mod em MathProg/GLPK)
-└── 📄 README.md          # Documentação do repositório
+**Decisões de 2º estágio** (definidas para cada cenário ω): fluxos de matéria-prima e de OGR, compra de óleo externo, produção, vendas e estoque.
+
+## 📊 Indicadores Calculados
+
+| Indicador | Como é obtido |
+|---|---|
+| **RP** | Lucro esperado ótimo do modelo estocástico |
+| **EV** | Lucro do modelo determinístico com os parâmetros incertos substituídos pela média ponderada dos cenários |
+| **EEV** | Lucro esperado do modelo estocástico com as decisões de 1º estágio fixadas nos valores da solução do EV |
+| **WS** | Média ponderada dos lucros obtidos resolvendo cada cenário com informação perfeita: WS = 0,2·WS<sub>S1</sub> + 0,5·WS<sub>S2</sub> + 0,3·WS<sub>S3</sub> |
+| **VSS** | VSS = RP − EEV: ganho de usar o modelo estocástico em vez do determinístico com valores médios |
+| **VEIP** | VEIP = WS − RP: referência teórica do ganho que se teria sabendo de antemão qual cenário vai ocorrer |
+
+Foram geradas **20 instâncias**, em três portes (pequeno, médio e grande), para testar a capacidade computacional do modelo.
+
+## ▶️ Como Executar
+
+**Requisitos:** Python 3 e GLPK, com o comando `glpsol` disponível no terminal.
+
+* **Windows:** [WinGLPK](https://sourceforge.net/projects/winglpk/) (adicione a pasta do `glpsol.exe` ao PATH)
+* **Linux:** `sudo apt install glpk-utils`
+* **macOS:** `brew install glpk`
+
+Na pasta do repositório, execute os códigos na ordem:
+
+```bash
+python codigos/1_gera_resolve_estocastico.py
+python codigos/2_gera_deterministico.py
+python codigos/3_gera_dados_ev_ws.py
+python codigos/4_calcula_ws.py
+python codigos/5_calcula_eev_vss_veip.py
+```
+
+Também é possível resolver uma instância direto pelo GLPK, sem os códigos em Python:
+
+```bash
+glpsol -m modelo/pbio_estocastico_v7.mod -d dados/estocastico/instancia_v7_10.dat
+```
