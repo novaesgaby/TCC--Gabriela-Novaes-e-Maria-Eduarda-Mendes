@@ -1,32 +1,26 @@
 """
 Bloco 5: Calcula o EEV e os indicadores VSS e VEIP
 
-1- Resolve o modelo determinístico com o arquivo EV e lê as decisões de 1º estágio (z, y_polo e y_ogr).
-2- Fixa essas decisões no modelo estocástico e o resolve de novo. O lucro esperado obtido é o EEV.
-3- Calcula os indicadores: VSS = RP − EEV e VEIP = WS − RP.
-"""
-"""
-Calcula RP, EEV, WS, VSS e VEIP para as 20 instâncias do modelo PBIO.
+Para cada instância:
+  1) Resolve o modelo estocástico (pbio7e.mod + pbio7e{i}.dat) e obtém o RP.
+  2) Resolve o modelo determinístico com os dados do EV (pbio7d.mod + pbio7d{i}.dat), obtém o EV
+     e lê as decisões de 1º estágio (z, y_polo, y_ogr) no relatório de solução do GLPK.
+  3) Fixa essas decisões no modelo estocástico (pbio_eev_v7.mod, criado por este código)
+     e resolve de novo. O lucro esperado obtido é o EEV.
+  4) Resolve o modelo determinístico para cada cenário (det_ws_{i}_s1/s2/s3.dat) e calcula o WS.
+  5) Calcula VSS = RP - EEV e VEIP = WS - RP e salva a tabela em
+     tabela_resultados_finais_20_instancias.csv.
 
-PRÉ-REQUISITOS (arquivos na mesma pasta, gerados pelos seus códigos anteriores):
-  - pbio_estocastico_v7.mod
-  - pbio_deterministico_v7.mod
-  - instancia_v7_{i}.dat          (i = 1..20)
-  - det_ev_{i}.dat                (média ponderada de D, v_cost e gama)
+PRÉ-REQUISITOS (arquivos na mesma pasta, gerados pelos Blocos 1 a 4):
+  - pbio7e.mod e pbio7d.mod
+  - pbio7e{i}.dat                 (i = 1..20)
+  - pbio7d{i}.dat                 (EV: média ponderada de D, v_cost e gama)
   - det_ws_{i}_s1.dat / _s2.dat / _s3.dat
 
-O QUE ESTE SCRIPT FAZ (e era o que faltava no código antigo):
-  1) O modelo determinístico do EV passa a ESCREVER a solução de 1º estágio
-     (z, y_polo, y_ogr) em arquivos texto via printf (antes ninguém escrevia isso,
-     por isso o "param z_det" nunca era encontrado).
-  2) Cria o modelo do EEV = modelo estocástico + restrições que FIXAM z, y_polo, y_ogr
-     nos valores do EV (o arquivo pbio_eev_template.mod nunca existia).
-  3) Resolve tudo e calcula:  VSS = RP - EEV   e   VEIP = WS - RP.
-
 USO:
-  python calcula_vss_veip.py              # todas as 20 instâncias
-  python calcula_vss_veip.py 1            # só a instância 1
-  python calcula_vss_veip.py 1 5 7        # instâncias 1, 5 e 7
+  python 5_calcula_eev_vss_veip.py              # todas as 20 instâncias
+  python 5_calcula_eev_vss_veip.py 1            # só a instância 1
+  python 5_calcula_eev_vss_veip.py 1 5 7        # instâncias 1, 5 e 7
 """
 import re
 import sys
@@ -34,8 +28,8 @@ import subprocess
 import pandas as pd
 
 PROBS = (0.2, 0.5, 0.3)
-MOD_EST = "pbio_estocastico_v7.mod"
-MOD_DET = "pbio_deterministico_v7.mod"
+MOD_EST = "pbio7e.mod"
+MOD_DET = "pbio7d.mod"
 MOD_EEV = "pbio_eev_v7.mod"                    # gerado aqui (estocástico + fixações)
 
 
@@ -127,20 +121,20 @@ def ler_primeiro_estagio(out_file):
 # Blocos de cálculo
 # ----------------------------------------------------------------------------------
 def calcular_rp(i):
-    return resolver_glpsol(MOD_EST, f"instancia_v7_{i}.dat", f"out_rp_{i}.txt")
+    return resolver_glpsol(MOD_EST, f"pbio7e{i}.dat", f"out_rp_{i}.txt")
 
 
 def calcular_eev(i):
     """EV -> solução de 1º estágio -> fixa no estocástico -> EEV."""
     # 1. resolve o determinístico com a média (EV) e lê z, y_polo, y_ogr do arquivo -o
-    resolver_glpsol(MOD_DET, f"det_ev_{i}.dat", f"out_ev_{i}.txt")
+    resolver_glpsol(MOD_DET, f"pbio7d{i}.dat", f"out_ev_{i}.txt")
 
     z, yp, yo = ler_primeiro_estagio(f"out_ev_{i}.txt")
     if not z or not yp or not yo:
         raise RuntimeError(f"Instância {i}: não consegui ler z/y_polo/y_ogr de out_ev_{i}.txt")
 
     # 2. monta o .dat do EEV = dados estocásticos + valores fixos
-    with open(f"instancia_v7_{i}.dat", "r", encoding="utf-8") as f:
+    with open(f"pbio7e{i}.dat", "r", encoding="utf-8") as f:
         base = re.sub(r"\bend\s*;", "", f.read()).rstrip()
 
     bloco = "\n\nparam z_fix :=\n"
