@@ -67,7 +67,6 @@ python Projeto/codigos/2_gera_deterministico.py
 python Projeto/codigos/3_gera_dados_ev_ws.py
 python Projeto/codigos/4_calcula_ws.py
 python Projeto/codigos/5_calcula_eev_vss_veip.py
-python Projeto/codigos/6_gera_graficos.py
 ```
 
 ## 📁 Estrutura do Repositório
@@ -88,6 +87,5 @@ python Projeto/codigos/6_gera_graficos.py
         ├── 2_gera_deterministico.py
         ├── 3_gera_dados_ev_ws.py
         ├── 4_calcula_ws.py
-        ├── 5_calcula_eev_vss_veip.py
-        └── 6_gera_graficos.py
+        └── 5_calcula_eev_vss_veip.py
 ```
