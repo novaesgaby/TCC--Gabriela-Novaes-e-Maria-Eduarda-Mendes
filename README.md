@@ -26,7 +26,7 @@ Desenvolver um modelo de **programação estocástica de dois estágios** (progr
 * **Fontes de OGR (R):** rede de catadores de Montes Claros e rede urbana.
 * **Matérias-primas (M):** soja, algodão, macaúba, girassol e nabo forrageiro.
 * **Cenários:** S1, S2 e S3, com probabilidades 0,2, 0,5 e 0,3. A demanda, o custo do óleo externo e o parâmetro γ variam entre os cenários.
-* **Objetivo:** maximizar o lucro esperado, considerando as receitas de biodiesel e dos coprodutos (farelo, glicerina e CBIOs).
+* **Objetivo:** maximizar o lucro esperado, considerando as receitas de biodiesel e dos coprodutos (farelo, glicerina).
 
 **Decisões de 1º estágio** (tomadas antes de conhecer o cenário):
 
