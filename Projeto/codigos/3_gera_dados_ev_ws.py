@@ -1,9 +1,9 @@
 """
 Bloco 3: Gera os arquivos de entrada do EV e do WS
 ---------------------------------------------------
-Lê cada instância estocástica (instancia_v7_i.dat) e cria arquivos determinísticos:
+Lê cada instância estocástica (pbio7e1.dat ... pbio7e20.dat) e cria arquivos determinísticos:
 
-- EV: 1 arquivo por instância (det_ev_i.dat). A demanda (D), o custo do óleo externo (v_cost) e a produtividade (gama) 
+- EV: 1 arquivo por instância (pbio7d1.dat ... pbio7d20.dat). A demanda (D), o custo do óleo externo (v_cost) e a produtividade (gama) 
 são a média ponderada dos três cenários (0,2·S1 + 0,5·S2 + 0,3·S3). Os demais parâmetros ficam iguais.
 
 - WS: 3 arquivos por instância (det_ws_i_s1.dat, det_ws_i_s2.dat e det_ws_i_s3.dat).
@@ -14,7 +14,7 @@ import re
 probs = (0.2, 0.5, 0.3)
 
 def converter_instancia(i):
-    with open(f"instancia_v7_{i}.dat", "r", encoding="utf-8") as f:
+    with open(f"pbio7e{i}.dat", "r", encoding="utf-8") as f:
         texto = f.read()
 
     # 1. Extração correta de D (indexado por T, S)
@@ -56,7 +56,7 @@ def converter_instancia(i):
     D_ev = {t: round(sum(probs[k] * D_dict[t][k] for k in range(3)), 4) for t in range(1, 25)}
     v_ev = {t: round(sum(probs[k] * v_dict[t][k] for k in range(3)), 4) for t in range(1, 25)}
     gama_ev = {key: round(sum(probs[k] * vals[k] for k in range(3)), 4) for key, vals in gama_dict.items()}
-    salvar_dat(f"det_ev_{i}.dat", D_ev, v_ev, gama_ev)
+    salvar_dat(f"pbio7d{i}.dat", D_ev, v_ev, gama_ev)
 
     # B) Arquivos dos cenários individuais S1, S2, S3 (para o WS)
     for idx_s in range(3):
