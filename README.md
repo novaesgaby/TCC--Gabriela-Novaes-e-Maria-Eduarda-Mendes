@@ -64,9 +64,3 @@ python codigos/3_gera_dados_ev_ws.py
 python codigos/4_calcula_ws.py
 python codigos/5_calcula_eev_vss_veip.py
 ```
-
-Também é possível resolver uma instância direto pelo GLPK, sem os códigos em Python:
-
-```bash
-glpsol -m modelo/pbio_estocastico_v7.mod -d dados/estocastico/instancia_v7_10.dat
-```
